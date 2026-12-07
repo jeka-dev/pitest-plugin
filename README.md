@@ -2,7 +2,7 @@
 
 [![Build](https://img.shields.io/github/actions/workflow/status/jeka-dev/pitest-plugin/main.yml?branch=master)](https://github.com/jeka-dev/pitest-plugin/actions/workflows/main.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/dev.jeka/pitest-plugin)](https://central.sonatype.com/artifact/dev.jeka/pitest-plugin)
-[![JeKa](https://img.shields.io/badge/JeKa-0.11.75-blue)](https://jeka.dev)
+[![JeKa](https://img.shields.io/badge/JeKa-0.11.77-blue)](https://jeka.dev)
 [![License](https://img.shields.io/github/license/jeka-dev/pitest-plugin)](LICENSE)
 
 Runs [PIT](https://pitest.org) mutation testing on a JeKa project.
@@ -22,18 +22,18 @@ This plugin:
 Tests must run on the JUnit Platform (JUnit 5 or 6). The project must be built with the `project` KBean.
 
 Resources:
-- Command-line documentation: `jeka pitest: --doc`, or `jeka -cp=dev.jeka:pitest-plugin:0.11.75-0 pitest: --doc`.
+- Command-line documentation: `jeka pitest: --doc`, or `jeka -cp=dev.jeka:pitest-plugin:0.11.77-0 pitest: --doc`.
 - Source code: [PitestKBean](jeka-src/dev/jeka/plugins/pitest/PitestKBean.java).
 - PIT command-line options: https://pitest.org/quickstart/commandline/
 
 ## How to Use
 
-*This plugin requires JeKa 0.11.75 or greater. Tested with JeKa 0.11.75.*
+*This plugin requires JeKa 0.11.77 or greater. Tested with JeKa 0.11.77.*
 
 Add the plugin to the JeKa classpath in *jeka.properties*:
 
 ```properties
-jeka.classpath=dev.jeka:pitest-plugin:0.11.75-0
+jeka.classpath=dev.jeka:pitest-plugin:0.11.77-0
 
 # Optional: fail when less than 80% of the mutants are killed, or less than 90% of the lines are covered
 @pitest.mutationThreshold=80
@@ -90,7 +90,7 @@ JEKA_RUN_SLOW_TEST=true ./jeka base: test pack  # also runs PIT on the sample (n
 
 ### How to release?
 
-Versions are `<JeKa version>-<n>`, e.g. `0.11.75-0`: the JeKa version is the one the release is built with
+Versions are `<JeKa version>-<n>`, e.g. `0.11.77-0`: the JeKa version is the one the release is built with
 (`jeka.version`), which is also its lowest compatible JeKa version.
 Creating a tag triggers a build and a publication on Maven Central, for example with the
 [GitHub release mechanism](https://github.com/jeka-dev/pitest-plugin/releases).
