@@ -22,7 +22,7 @@ This plugin:
 Tests must run on the JUnit Platform (JUnit 5 or 6). The project must be built with the `project` KBean.
 
 Resources:
-- Command-line documentation: `jeka pitest: --doc`, or `jeka -cp=dev.jeka:pitest-plugin:0.11.77-0 pitest: --doc`.
+- Command-line documentation: `jeka pitest: --doc`, or `jeka -cp=dev.jeka:pitest-plugin:0.11.80-0 pitest: --doc`.
 - Source code: [PitestKBean](jeka-src/dev/jeka/plugins/pitest/PitestKBean.java).
 - PIT command-line options: https://pitest.org/quickstart/commandline/
 
@@ -33,7 +33,7 @@ Resources:
 Add the plugin to the JeKa classpath in *jeka.properties*:
 
 ```properties
-jeka.classpath=dev.jeka:pitest-plugin:0.11.77-0
+jeka.classpath=dev.jeka:pitest-plugin:0.11.80-0
 
 # Optional: fail when less than 80% of the mutants are killed, or less than 90% of the lines are covered
 @pitest.mutationThreshold=80
