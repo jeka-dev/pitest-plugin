@@ -2,7 +2,7 @@
 
 [![Build](https://img.shields.io/github/actions/workflow/status/jeka-dev/pitest-plugin/main.yml?branch=master)](https://github.com/jeka-dev/pitest-plugin/actions/workflows/main.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/dev.jeka/pitest-plugin)](https://central.sonatype.com/artifact/dev.jeka/pitest-plugin)
-[![JeKa](https://img.shields.io/badge/JeKa-0.11.77-blue)](https://jeka.dev)
+[![JeKa](https://img.shields.io/badge/JeKa-0.11.80-blue)](https://jeka.dev)
 [![License](https://img.shields.io/github/license/jeka-dev/pitest-plugin)](LICENSE)
 
 Runs [PIT](https://pitest.org) mutation testing on a JeKa project.
@@ -28,7 +28,7 @@ Resources:
 
 ## How to Use
 
-*This plugin requires JeKa 0.11.77 or greater. Tested with JeKa 0.11.77.*
+*This plugin requires JeKa 0.11.80 or greater. Tested with JeKa 0.11.80.*
 
 Add the plugin to the JeKa classpath in *jeka.properties*:
 
