@@ -28,7 +28,7 @@ Resources:
 
 ## How to Use
 
-*This plugin requires JeKa 0.11.80 or greater. Tested with JeKa 0.11.80.*
+*This plugin requires JeKa 0.11.80 or greater. Tested with JeKa 0.11.83.*
 
 Add the plugin to the JeKa classpath in *jeka.properties*:
 
