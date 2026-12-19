@@ -16,6 +16,7 @@
 
 package dev.jeka.plugins.pitest;
 
+import dev.jeka.core.api.java.JkJdkCache;
 import dev.jeka.core.api.depmanagement.JkCoordinateFileProxy;
 import dev.jeka.core.api.depmanagement.JkDepSuggest;
 import dev.jeka.core.api.depmanagement.JkDependencySet;
@@ -28,11 +29,9 @@ import dev.jeka.core.api.java.JkJavaVersion;
 import dev.jeka.core.api.project.JkProject;
 import dev.jeka.core.api.system.JkLog;
 import dev.jeka.core.api.system.JkProcResult;
-import dev.jeka.core.api.utils.JkUtilsJdk;
-import dev.jeka.core.api.utils.JkUtilsString;
 import dev.jeka.core.tool.JkDoc;
 import dev.jeka.core.tool.JkDocUrl;
-import dev.jeka.core.tool.JkException;
+import dev.jeka.core.api.system.JkException;
 import dev.jeka.core.tool.KBean;
 import dev.jeka.core.tool.builtins.project.ProjectKBean;
 
@@ -108,9 +107,9 @@ public class PitestKBean extends KBean {
 
         Path classDir = project.compilation.layout.resolveClassDir();
         Path testClassDir = project.test.compilation.layout.resolveClassDir();
-        String effectiveTargetClasses = JkUtilsString.isBlank(targetClasses)
+        String effectiveTargetClasses = (targetClasses == null || targetClasses.isBlank())
                 ? defaultGlobs(classDir, "main") : targetClasses.trim();
-        String effectiveTargetTests = JkUtilsString.isBlank(targetTests)
+        String effectiveTargetTests = (targetTests == null || targetTests.isBlank())
                 ? defaultGlobs(testClassDir, "test") : targetTests.trim();
         Path reportDir = project.getOutputDir().resolve("pitest");
 
@@ -143,7 +142,7 @@ public class PitestKBean extends KBean {
         args.add("--timestampedReports=" + timestampedReports);
         args.add("--threads");
         args.add(Integer.toString(threads));
-        if (!JkUtilsString.isBlank(mutators)) {
+        if (!(mutators == null || mutators.isBlank())) {
             args.add("--mutators");
             args.add(mutators.trim());
         }
@@ -158,9 +157,6 @@ public class PitestKBean extends KBean {
         if (JkLog.isVerbose()) {
             args.add("--verbose");
         }
-        if (!JkUtilsString.isBlank(extraArgs)) {
-            args.addAll(Arrays.asList(JkUtilsString.parseCommandline(extraArgs)));
-        }
 
         Path jdkHome = jdkHome(project);
         JkJavaProcess process = jdkHome == null
@@ -169,6 +165,7 @@ public class PitestKBean extends KBean {
         JkProcResult result = process
                 .setClasspath(classpath)
                 .addParams(args)
+                .addParamsAsCmdLine("%s", extraArgs == null ? "" : extraArgs)  // "%s": extraArgs is not a format
                 .setLogCommand(JkLog.isVerbose())
                 .setDestroyAtJvmShutdown(true)
                 .setFailOnError(false)
@@ -190,7 +187,7 @@ public class PitestKBean extends KBean {
 
     // The PIT JUnit 5 plugin needs the JUnit Platform launcher, of the version of the platform used by the tests.
     private static JkPathSequence withJunitPlatformLauncher(JkPathSequence classpath, JkRepoSet repos) {
-        if (classpath.findEntryContainingClass(LAUNCHER_CLASS) != null) {
+        if (classpath.findEntryContainingClass(LAUNCHER_CLASS).isPresent()) {
             return classpath;
         }
         String platformVersion = classpath.toList().stream()
@@ -216,7 +213,7 @@ public class PitestKBean extends KBean {
         if (explicitHome != null) {
             return explicitHome;
         }
-        return JkUtilsJdk.getJdk(project.compilerToolChain.getJavaDistrib(), targetVersion.toString());
+        return JkJdkCache.getJdk(project.compilerToolChain.getJavaDistrib(), targetVersion.toString());
     }
 
     /*

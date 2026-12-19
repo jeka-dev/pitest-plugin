@@ -84,8 +84,8 @@ _______________
 The plugin code lies in *jeka-src* and so is built using the *base* KBean instead of *project*.
 
 ```shell
-./jeka base: test pack                          # quick tests
-JEKA_RUN_SLOW_TEST=true ./jeka base: test pack  # also runs PIT on the sample (needs the network)
+./jeka jekasrc: test pack                          # quick tests
+JEKA_RUN_SLOW_TEST=true ./jeka jekasrc: test pack  # also runs PIT on the sample (needs the network)
 ```
 
 ### How to release?
