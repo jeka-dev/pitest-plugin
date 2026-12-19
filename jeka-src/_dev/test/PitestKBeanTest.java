@@ -1,10 +1,10 @@
 package _dev.test;
 
+import dev.jeka.core.api.system.JkLocator;
+import dev.jeka.core.api.system.JkOs;
 import dev.jeka.core.api.file.JkPathTree;
 import dev.jeka.core.api.system.JkProcResult;
 import dev.jeka.core.api.system.JkProcess;
-import dev.jeka.core.api.utils.JkUtilsString;
-import dev.jeka.core.api.utils.JkUtilsSystem;
 import dev.jeka.plugins.pitest.PitestKBean;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -74,7 +74,7 @@ class PitestKBeanTest {
 
     @Test
     void doc_listsFieldsAndRun() {
-        assumeFalse(JkUtilsSystem.IS_WINDOWS, "Runs the 'jeka' shell script");
+        assumeFalse(JkOs.isWindows(), "Runs the 'jeka' shell script");
 
         JkProcResult result = jeka("pitest: --doc");
 
@@ -127,7 +127,7 @@ class PitestKBeanTest {
     }
 
     private static void assumeSlowTests() {
-        assumeFalse(JkUtilsSystem.IS_WINDOWS, "Runs the 'jeka' shell script");
+        assumeFalse(JkOs.isWindows(), "Runs the 'jeka' shell script");
         assumeTrue("true".equals(System.getenv("JEKA_RUN_SLOW_TEST")),
                 "Needs the network: set JEKA_RUN_SLOW_TEST=true to run");
     }
@@ -135,8 +135,10 @@ class PitestKBeanTest {
     private static JkProcResult jeka(String cmdLine) {
         return JkProcess.of(repoDir.resolve("jeka").toString())
                 .setWorkingDir(sampleDir)
-                .addParams(JkUtilsString.parseCommandline(cmdLine))
+                .addParamsAsCmdLine(cmdLine)
                 .addParams("--stacktrace")
+                // The JeKa running these tests, rather than the version of the sample's jeka.properties
+                .addEnv("jeka.distrib.location", JkLocator.getJekaJarPath().getParent().toString())
                 .setDestroyAtJvmShutdown(true)
                 .setLogCommand(false)
                 .setCollectStdout(true)
