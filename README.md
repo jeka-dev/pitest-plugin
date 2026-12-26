@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/jeka-dev/jeka/master/docs/images/plugins/pitest.png" alt="PIT + JeKa" width="360">
+
 # PIT mutation testing plugin for JeKa
 
 [![Build](https://img.shields.io/github/actions/workflow/status/jeka-dev/pitest-plugin/main.yml?branch=master)](https://github.com/jeka-dev/pitest-plugin/actions/workflows/main.yml)
