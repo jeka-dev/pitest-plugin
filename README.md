@@ -3,7 +3,7 @@
 # PIT mutation testing plugin for JeKa
 
 [![Build](https://img.shields.io/github/actions/workflow/status/jeka-dev/pitest-plugin/main.yml?branch=master)](https://github.com/jeka-dev/pitest-plugin/actions/workflows/main.yml)
-[![Maven Central](https://img.shields.io/maven-central/v/dev.jeka/pitest-plugin)](https://central.sonatype.com/artifact/dev.jeka/pitest-plugin)
+[![Maven Central](https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Frepo1.maven.org%2Fmaven2%2Fdev%2Fjeka%2Fpitest-plugin%2Fmaven-metadata.xml&query=%2F%2Frelease&label=maven-central&color=orange)](https://central.sonatype.com/artifact/dev.jeka/pitest-plugin)
 [![JeKa](https://img.shields.io/badge/JeKa-0.12.0-blue)](https://jeka.dev)
 [![License](https://img.shields.io/github/license/jeka-dev/pitest-plugin)](LICENSE)
 
