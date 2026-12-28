@@ -28,6 +28,16 @@ Resources:
 - Source code: [PitestKBean](jeka-src/dev/jeka/plugins/pitest/PitestKBean.java).
 - PIT command-line options: https://pitest.org/quickstart/commandline/
 
+## Initialization
+
+**Not needed.** `@pitest=on` changes nothing in the build. With the plugin in `jeka.classpath`, call its methods: naming it on
+the command line [initializes it](https://jeka-dev.github.io/jeka/concepts/kbean-lifecycle/#which-kbeans-are-initialized).
+
+| Command | Without initialization | With initialization |
+|---|---|---|
+| `jeka pitest: run` | Runs the mutation tests, compiling the project if needed. | Same. |
+| `jeka project: build` | Doesn't run the mutation tests. | Same: run them with `pitest: run`. |
+
 ## How to Use
 
 *This plugin requires JeKa 0.12.0 or greater. Tested with JeKa 0.12.0.*
