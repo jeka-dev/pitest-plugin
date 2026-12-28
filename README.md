@@ -1,6 +1,6 @@
 <img src="https://raw.githubusercontent.com/jeka-dev/jeka/master/docs/images/plugins/pitest.png" alt="PIT + JeKa" width="360">
 
-# PIT mutation testing plugin for JeKa
+# PIT Mutation Testing Plugin for JeKa
 
 [![Build](https://img.shields.io/github/actions/workflow/status/jeka-dev/pitest-plugin/main.yml?branch=master)](https://github.com/jeka-dev/pitest-plugin/actions/workflows/main.yml)
 [![Maven Central](https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Frepo1.maven.org%2Fmaven2%2Fdev%2Fjeka%2Fpitest-plugin%2Fmaven-metadata.xml&query=%2F%2Frelease&label=maven-central&color=orange)](https://central.sonatype.com/artifact/dev.jeka/pitest-plugin)
@@ -38,7 +38,7 @@ the command line [initializes it](https://jeka-dev.github.io/jeka/concepts/kbean
 | `jeka pitest: run` | Runs the mutation tests, compiling the project if needed. | Same. |
 | `jeka project: build` | Doesn't run the mutation tests. | Same: run them with `pitest: run`. |
 
-## How to Use
+## Configuration
 
 *This plugin requires JeKa 0.12.0 or greater. Tested with JeKa 0.12.0.*
 
@@ -85,7 +85,7 @@ jeka pitest: run "targetClasses=com.example.core.*" mutators=STRONGER threads=4
 
 Set them in *jeka.properties* as `@pitest.<property>=<value>`, or on the command line as `pitest: <property>=<value>`.
 
-## Example
+## Examples
 
 See [samples/sample-1](samples/sample-1): its tests leave two mutants alive, so `pitest: run` passes its 50%
 threshold, and `pitest: run mutationThreshold=100` fails.
