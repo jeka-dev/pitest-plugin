@@ -79,9 +79,11 @@ jeka pitest: run "targetClasses=com.example.core.*" mutators=STRONGER threads=4
 | `threads` | `1` | Number of threads PIT uses. |
 | `mutationThreshold` | `0` | Mutation score, in percent, below which the build fails. `0` disables the check. |
 | `coverageThreshold` | `0` | Line coverage, in percent, below which the build fails. `0` disables the check. |
-| `outputFormats` | `HTML` | Comma-separated report formats: `HTML`, `XML`, `CSV`. |
+| `formats` | `HTML` | Comma-separated report formats: `HTML`, `XML`, `CSV`. |
 | `timestampedReports` | `false` | If `true`, each run writes its reports in a new timestamped sub-directory. |
 | `extraArgs` | | Extra arguments passed as is to PIT, e.g. `--excludedClasses=com.example.Generated* --jvmArgs=-Xmx1g`. |
+
+With version `0.12.0-0` or older, `formats` is named `outputFormats`.
 
 Set them in *jeka.properties* as `@pitest.<property>=<value>`, or on the command line as `pitest: <property>=<value>`.
 
