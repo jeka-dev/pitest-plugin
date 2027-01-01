@@ -89,7 +89,7 @@ public class PitestKBean extends KBean {
     public int coverageThreshold = 0;
 
     @JkDoc("Comma-separated report formats: HTML, XML, CSV.")
-    public String outputFormats = "HTML";
+    public String formats = "HTML";
 
     @JkDoc("If true, each run writes its reports in a new timestamped sub-directory of 'jeka-output/pitest'.")
     public boolean timestampedReports = false;
@@ -138,7 +138,7 @@ public class PitestKBean extends KBean {
             args.add(sourceDirs);
         }
         args.add("--outputFormats");
-        args.add(outputFormats);
+        args.add(formats);
         args.add("--timestampedReports=" + timestampedReports);
         args.add("--threads");
         args.add(Integer.toString(threads));
